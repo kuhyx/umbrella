@@ -4,6 +4,7 @@ library;
 import 'dart:async';
 
 import 'package:design_system/design_system.dart' show KLogoSmall;
+import 'package:kuhy_credit/kuhy_credit.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:umbrella/core/schedule.dart';
 import 'package:umbrella/services/check_runner.dart';
@@ -133,14 +134,23 @@ class _TodayScreenState extends State<TodayScreen> {
     final hm =
         '${at.hour.toString().padLeft(2, '0')}:'
         '${at.minute.toString().padLeft(2, '0')}';
-    return VerdictView(
-      verdict: saved.verdict,
-      outing: outing,
-      threshold: s.thresholdPct / 100,
-      footer: saved.stale ? '🕒 $hm · 📴' : '🕒 $hm · ${saved.verdict.members}',
-      footerLabel: saved.stale
-          ? 'Checked $hm · 📴 saved'
-          : 'Checked $hm · ${saved.verdict.members} variants',
+    return Column(
+      children: [
+        Expanded(
+          child: VerdictView(
+            verdict: saved.verdict,
+            outing: outing,
+            threshold: s.thresholdPct / 100,
+            footer: saved.stale
+                ? '🕒 $hm · 📴'
+                : '🕒 $hm · ${saved.verdict.members}',
+            footerLabel: saved.stale
+                ? 'Checked $hm · 📴 saved'
+                : 'Checked $hm · ${saved.verdict.members} variants',
+          ),
+        ),
+        const Align(alignment: Alignment.centerLeft, child: KuhyCredit()),
+      ],
     );
   }
 }
